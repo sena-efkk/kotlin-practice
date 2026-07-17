@@ -109,25 +109,25 @@ package org.example
 
 
 //Pure function aynı girdiler için her zaman aynı sonucu üretir ve dış dünyayı değiştirmez.:
-fun calculatePercentage(value: Double , percentage: Double):Double{
-    // Sadece parametrelerini kullanır.
-    // Global state değiştirmez.
-    // Konsola yazmaz.
-    return value * percentage
-}
+//fun calculatePercentage(value: Double , percentage: Double):Double{
+//    // Sadece parametrelerini kullanır.
+//    // Global state değiştirmez.
+//    // Konsola yazmaz.
+//    return value * percentage
+//}
 //pure olmayan fonksiyon:
-var calculationCount = 0
-fun calculatePercentagee(
-    value: Double,
-    percentage: Double
-): Double {
-    // Fonksiyon dışarıdaki state'i değiştiriyor.
-    calculationCount++
-
-    println("Calculation started")
-
-    return value * percentage
-}
+//var calculationCount = 0
+//fun calculatePercentagee(
+//    value: Double,
+//    percentage: Double
+//): Double {
+//    // Fonksiyon dışarıdaki state'i değiştiriyor.
+//    calculationCount++
+//
+//    println("Calculation started")
+//
+//    return value * percentage
+//}
 //Bu fonksiyon iki farklı side effect yapıyor:
 //
 //- Global değişken değiştiriyor.

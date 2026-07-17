@@ -8,64 +8,121 @@ package org.example
 //- Aynı tipte çok sayıda parametre varsa named argument ile çağır.
 //- `main` yalnızca fonksiyonları çağırıp sonuçları kontrol etsin.
 
-//calculatePercentage
+//calculatePercentage:
+// calculatePercentage, verilen bir değerin belirli yüzdesini hesaplamak demektir.
+fun calculatePercentage(
+    baseValue: Double,
+    percentageRate: Double
+): Double {
 
-//calculateFinalValue:nihai değeri hesapla
-
-
-fun calculateTotal(price:Double,quantity :Int):Double{
-    if (price<0){
-        return 0.0
+    require(baseValue >= 0.0) {
+        "Ana değer negatif olamaz."
     }
-    if (quantity<=0){
-        return 0.0
+
+    require(percentageRate >= 0.0) {
+        "Yüzde oranı negatif olamaz."
     }
+
+    return baseValue * percentageRate / 100.0
+}
+
+//calculateFinalValue:nihai değeri hesapla:burada yüzdelik artış sonrası nihai değerin istendiğini varsayalım.
+// Burada yüzdelik artış sonrası değer hesaplandığını varsayıyoruz.
+fun calculateFinalValue(
+    value: Double,
+    percentage: Double
+): Double =
+    value + calculatePercentage(
+        baseValue = value,
+        percentageRate = percentage
+    )
+
+fun calculateTotal(
+    price: Double,
+    quantity: Int
+): Double {
+    require(price >= 0.0) {
+        "Fiyat negatif olamaz."
+    }
+//guard clause açısından doğru. require ise daha güvenli
+    require(quantity > 0) {
+        "Miktar sıfırdan büyük olmalıdır."
+    }
+
     return price * quantity
 }
 
 //calculateAverage
-fun calculateAverage(price:Double,quantity:Int,amount:Int):Double {
-    if (amount <=0){
-        return 0.0
+fun calculateAverage(
+    total: Double,
+    count: Int
+): Double {
+    require(count > 0) {
+        "Eleman sayısı sıfırdan büyük olmalıdır."
     }
-    return  calculateTotal(price,quantity)/amount
+    return total / count
 }
 
 //calculateSum
-fun calculateSum(number:Int,number2:Int):Int=
-    number+number2
+fun calculateSum(firstNumber: Int, secondNumber: Int)=
+    firstNumber + secondNumber
 
 //findMaximum
-fun findMaximum(number:Int,number2:Int):Int =
-    if (number<number2) number2 else number
+fun findMaximum(firstNumber: Int, secondNumber: Int): Int =
+    if (firstNumber < secondNumber) secondNumber else firstNumber
+//Kotlin’in hazır fonksiyonu da vardır:
+//
+//fun findMaximum(
+//    firstNumber: Int,
+//    secondNumber: Int
+//): Int = maxOf(firstNumber, secondNumber)
+
 
 //findMinimum
-fun findMinimum(number :Int,number2:Int):Int =
-    if(number<number2) number else number2
+fun findMinimum(firstNumber: Int, secondNumber: Int): Int =
+    if (firstNumber < secondNumber) firstNumber else secondNumber
 
 //isEven
-fun isEven(number:Int):Boolean =
-    number%2==0
+fun isEven(number: Int): Boolean =
+    number % 2 == 0
 
 //isPositive
-fun isPositive(number :Int):Boolean=
-    number>0
+fun isPositive(number: Int): Boolean =
+    number > 0
 
 //isInRange
-fun isInRange(number:Int):Boolean{
+fun isInRange(
+    number: Int,
+    minimum: Int,
+    maximum: Int
+): Boolean {
+    require(minimum <= maximum) {
+        "Minimum değer maksimum değerden büyük olamaz."
+    }
 
+    return number in minimum..maximum
 }
 
 
-
 fun main() {
-    println(calculateSum(4,3))
-    println(findMaximum(90,1))
-    println(findMinimum(100,10000))
+    println(calculateSum(4, 3))
+    println(findMaximum(90, 1))
+    println(findMinimum(100, 10000))
     println(isEven(24))
     println(isPositive(-9))
 
+    val average = calculateAverage(
+        total = 300.0,
+        count = 3
+    )
+    println(average)
 
+    println("Bu aralıktamı sayi : " + isInRange(33, 9, 100))
 
-
+//    val result = calculatePercentage(
+//        value = 200.0,
+//        percentage = 10.0
+//    )
+//
+//    println(result)
 }
